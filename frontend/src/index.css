@@ -1,0 +1,369 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm fade (retained even under reduced motion) */
+@keyframes calmFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.calm-fade {
+  animation: calmFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Mic Listening soft pulsing ring (GPU transform + opacity) */
+@keyframes micPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  75% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.anim-mic-listen {
+  animation: micPulseRing 1800ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* 1b. Mic Thinking rotating dotted arc */
+@keyframes micThinkSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-mic-think {
+  animation: micThinkSpin 1400ms linear infinite;
+}
+
+/* 7. Interruption quick mic ripple */
+@keyframes micRipple {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.anim-mic-ripple {
+  animation: micRipple 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 2. Device tile pulses + one-shot fault shake */
+@keyframes tileBreathe {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes tileWarnPulse {
+  0%, 100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes tileFaultPulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes tileFaultShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-3px);
+  }
+  45% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+  85% {
+    transform: translateX(2px);
+  }
+}
+
+.anim-tile-healthy {
+  animation: tileBreathe 2800ms ease-in-out infinite;
+}
+
+.anim-tile-warning {
+  animation: tileWarnPulse 2000ms ease-in-out infinite;
+}
+
+.anim-tile-fault {
+  animation: tileFaultPulse 1100ms ease-in-out infinite;
+}
+
+.anim-tile-shake {
+  animation: tileFaultShake 360ms ease-out 1;
+}
+
+/* 3. Port dots activity / failing flicker */
+@keyframes portBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes portFlickerRed {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.25;
+    transform: scale(0.88);
+  }
+  70% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+.anim-port-blink {
+  animation: portBlink 1600ms ease-in-out infinite;
+}
+
+.anim-port-fault {
+  animation: portFlickerRed 750ms ease-in-out infinite;
+}
+
+/* 4. Data flow dot & check draw-in */
+@keyframes flowDotMove {
+  0% {
+    transform: translateX(0%) scale(0.9);
+    opacity: 0.4;
+  }
+  20% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%) scale(1);
+    opacity: 0.2;
+  }
+}
+
+.anim-flow-dot {
+  animation: flowDotMove 900ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes checkDraw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.anim-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: checkDraw 260ms ease-out forwards;
+}
+
+/* 5. New ticket/log slide-in + priority Y-flip & flash */
+@keyframes slideInItem {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-slide-item {
+  animation: slideInItem 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes priorityFlip {
+  0% {
+    transform: perspective(240px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: perspective(240px) rotateY(180deg) scale(1.14);
+    opacity: 0.72;
+  }
+  100% {
+    transform: perspective(240px) rotateY(360deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.anim-priority-flip {
+  animation: priorityFlip 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 6. Confirmation banner gentle spring slide-up */
+@keyframes springSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-banner-spring {
+  animation: springSlideUp 320ms cubic-bezier(0.22, 1.22, 0.36, 1);
+}
+
+/* 8. Toast slide-in from top & skeleton shimmer */
+@keyframes toastSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-toast-in {
+  animation: toastSlideDown 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+.anim-skeleton {
+  animation: skeletonShimmer 1400ms ease-in-out infinite;
+}
+
+/* Respect prefers-reduced-motion AND manual Animations Off setting:
+   disable pulses, shakes, spins, springs; keep calm fades only */
+@media (prefers-reduced-motion: reduce) {
+  .anim-mic-listen,
+  .anim-mic-think,
+  .anim-mic-ripple,
+  .anim-tile-healthy,
+  .anim-tile-warning,
+  .anim-tile-fault,
+  .anim-tile-shake,
+  .anim-port-blink,
+  .anim-port-fault,
+  .anim-flow-dot,
+  .anim-skeleton {
+    animation: none !important;
+  }
+
+  .anim-slide-item,
+  .anim-banner-spring,
+  .anim-toast-in,
+  .anim-priority-flip {
+    animation: calmFadeIn 160ms ease-out !important;
+  }
+
+  .anim-check-draw {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+}
+
+html[data-animations="off"] .anim-mic-listen,
+html[data-animations="off"] .anim-mic-think,
+html[data-animations="off"] .anim-mic-ripple,
+html[data-animations="off"] .anim-tile-healthy,
+html[data-animations="off"] .anim-tile-warning,
+html[data-animations="off"] .anim-tile-fault,
+html[data-animations="off"] .anim-tile-shake,
+html[data-animations="off"] .anim-port-blink,
+html[data-animations="off"] .anim-port-fault,
+html[data-animations="off"] .anim-flow-dot,
+html[data-animations="off"] .anim-skeleton {
+  animation: none !important;
+}
+
+html[data-animations="off"] .anim-slide-item,
+html[data-animations="off"] .anim-banner-spring,
+html[data-animations="off"] .anim-toast-in,
+html[data-animations="off"] .anim-priority-flip {
+  animation: calmFadeIn 160ms ease-out !important;
+}
+
+html[data-animations="off"] .anim-check-draw {
+  animation: none !important;
+  stroke-dashoffset: 0;
+}

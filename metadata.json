@@ -1,0 +1,6 @@
+{
+  "name": "PingBoli",
+  "description": "Real-time Hinglish and Marathi voice agent for NOC/SOC and data-center field engineers powered by Gemini Live API.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
